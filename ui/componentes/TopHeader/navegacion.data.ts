@@ -22,9 +22,9 @@ export const ITEMS_NAVEGACION: ItemNavegacion[] = [
     {
         etiqueta: 'Nosotros',
         subitems: [
-            { etiqueta: 'Quiénes somos', href: '/nosotros/quienes-somos' },
-            { etiqueta: 'Qué hacemos', href: '/nosotros/que-hacemos' },
-            { etiqueta: 'Por qué con nosotros', href: '/nosotros/por-que-nosotros' },
+            { etiqueta: '¿Cómo trabajamos?', href: '/nosotros/como-trabajamos' },
+            { etiqueta: 'Equipo', href: '/nosotros/equipo' },
+            { etiqueta: 'Nuestra historia', href: '/nosotros/nuestra-historia' },
         ],
     },
     {
