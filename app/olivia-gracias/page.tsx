@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Box, Button, Container, Typography } from '@mui/material';
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { EventoMetaPixel } from '@/ui/componentes/metaPixel/EventoMetaPixel';

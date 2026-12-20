@@ -1,6 +1,6 @@
 import { Box, Card, CardContent, Typography } from "@mui/material";
 import type { SvgIconComponent } from "@mui/icons-material";
-import { paletaMarca } from "@/ui/theme/colores";
+import { paletaMarca } from "@/ui/tema/legado";
 
 export interface PropsBeneficio {
     icono: SvgIconComponent;

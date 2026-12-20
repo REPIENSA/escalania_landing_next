@@ -3,7 +3,7 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import type { Faq } from './Faqs.data';
 
 interface PropsItemFaq {

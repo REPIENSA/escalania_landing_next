@@ -2,7 +2,7 @@
 
 import TextField from "@mui/material/TextField";
 
-import { estilosCampoFormulario } from "./estilosCampo";
+import { estilosCampoFormulario, type EstilosCampo } from "./estilosCampo";
 
 interface PropsCampoTextoFormulario {
     label: string;
@@ -12,6 +12,8 @@ interface PropsCampoTextoFormulario {
     autoComplete?: string;
     error?: boolean;
     helperText?: string;
+    /** Aspecto del campo. Por defecto, el del formulario de Olivia. */
+    estilos?: EstilosCampo;
 }
 
 export function CampoTextoFormulario({
@@ -22,6 +24,7 @@ export function CampoTextoFormulario({
     autoComplete,
     error = false,
     helperText = "",
+    estilos = estilosCampoFormulario,
 }: PropsCampoTextoFormulario) {
     return (
         <TextField
@@ -34,7 +37,7 @@ export function CampoTextoFormulario({
             variant="outlined"
             error={error}
             helperText={helperText}
-            sx={estilosCampoFormulario}
+            sx={estilos}
         />
     );
 }

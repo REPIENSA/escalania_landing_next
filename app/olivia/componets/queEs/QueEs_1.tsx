@@ -1,6 +1,4 @@
 import { Box, Typography } from '@mui/material';
-import { alpha } from "@mui/material/styles";
-import { paletaMarca } from '@/ui/theme/colores';
 import { Titulo } from '@/ui/componentes/Titulo';
 
 

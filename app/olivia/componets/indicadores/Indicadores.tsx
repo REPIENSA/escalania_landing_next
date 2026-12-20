@@ -1,7 +1,7 @@
 import { Box, Card, Container, Grid } from '@mui/material';
 import { Indicador } from './Indicador';
 import { INDICADORES } from './Indicadores.data';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 
 export default function Indicadores() {
     return (

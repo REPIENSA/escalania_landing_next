@@ -10,7 +10,8 @@ import { CampoTextoFormulario } from "./CampoTextoFormulario";
 import { CampoTelefonoFormulario } from "./CampoTelefonoFormulario";
 import { BotonEnviarFormulario } from "./BotonEnviarFormulario";
 import { COLOR_ERROR_CAMPO } from "./estilosCampo";
-import { describirDigitos, obtenerPaisPorIso } from "./codigosPaisLatam.data";
+import { obtenerPaisPorIso } from "./codigosPaisLatam.data";
+import { validarCorreo, validarNombreApellidos, validarWhatsapp } from "./validacionesContacto";
 import {FormularioContactoState, formularioContactoInicial,} from "./FormularioContactoState";
 
 interface ErroresFormularioContacto {
@@ -64,54 +65,11 @@ export function FormularioContacto({
         }));
     };
 
-    const validarCampo = (
-        campo: keyof FormularioContactoState,
-        value: string
-    ): string => {
-        const valor = value.trim();
-
-        if (campo === "nombreApellidos") {
-            if (!valor) return "El nombre y apellidos es obligatorio.";
-            if (valor.length < 3) {
-                return "El nombre y apellidos debe tener al menos 3 caracteres.";
-            }
-            return "";
-        }
-
-        if (campo === "correo") {
-            if (!valor) return "El correo es obligatorio.";
-
-            const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!regexCorreo.test(valor)) {
-                return "Ingresa un correo válido.";
-            }
-
-            return "";
-        }
-
-        if (campo === "whatsapp") {
-            if (!valor) return "El WhatsApp es obligatorio.";
-
-            // El campo solo deja escribir dígitos, así que basta con comprobar
-            // que el largo sea uno de los válidos para el país elegido.
-            if (!pais.digitos.includes(valor.length)) {
-                return `El número de ${pais.nombre} debe tener ${describirDigitos(pais.digitos)}.`;
-            }
-
-            return "";
-        }
-
-        return "";
-    };
-
     const validarFormulario = (): boolean => {
         const nuevosErrores: ErroresFormularioContacto = {
-            nombreApellidos: validarCampo(
-                "nombreApellidos",
-                formulario.nombreApellidos
-            ),
-            correo: validarCampo("correo", formulario.correo),
-            whatsapp: validarCampo("whatsapp", formulario.whatsapp),
+            nombreApellidos: validarNombreApellidos(formulario.nombreApellidos),
+            correo: validarCorreo(formulario.correo),
+            whatsapp: validarWhatsapp(formulario.whatsapp, pais),
             formulario: "",
         };
 

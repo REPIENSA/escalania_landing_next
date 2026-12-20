@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Box, Card, CardContent, Typography } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
-import { paletaMarca } from '@/ui/theme/colores';
 import type { DatoIndicador } from './Indicadores.data';
 
 export type PropsIndicador = Omit<DatoIndicador, 'id'>;

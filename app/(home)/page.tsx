@@ -1,18 +1,32 @@
 import { Box } from '@mui/material';
-import Hero from './components/hero/Hero';
 import { TopHeader } from '@/ui/componentes/TopHeader/TopHeader';
+import { Portada } from './secciones/portada/Portada';
+import { Cifras } from './secciones/cifras/Cifras';
+import { Equipos } from './secciones/equipos/Equipos';
+import { PorQue } from './secciones/porQue/PorQue';
+import { Diagnostico } from './secciones/diagnostico/Diagnostico';
+import { Cierre } from './secciones/cierre/Cierre';
 
 export const metadata = {
-    title: 'Escalania | Agentes de IA para tu negocio',
-    description: 'Agentes de Inteligencia Artificial que conversan con tus clientes, resuelven dudas y agendan citas por WhatsApp.',
+    title: 'Escalania | Oficinas de agentes de IA para tu negocio',
+    description:
+        'Oficinas virtuales de agentes de IA que trabajan todos los días para tu negocio: reels, correos y reseñas, por una mensualidad fija.',
 };
 
-/** Raíz del sitio. Marcador de posición mientras se construye la home. */
+/**
+ * Página de inicio. Solo ordena las secciones: cada una alterna fondo negro
+ * y blanco, empezando por la portada en negro.
+ */
 export default function HomePage() {
     return (
-        <Box>
+        <Box component="main">
             <TopHeader />
-            <Hero/>
+            <Portada />
+            <Cifras />
+            <Diagnostico />
+            <Equipos />
+            <PorQue />
+            <Cierre />
         </Box>
     );
 }

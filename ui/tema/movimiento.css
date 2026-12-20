@@ -1,0 +1,66 @@
+/*
+ * Keyframes del sitio. Viven en CSS porque los componentes de servidor no
+ * pueden llamar a keyframes() de MUI. Se usan desde movimiento.ts.
+ */
+@keyframes escalania-flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Rebote de un ícono al pasar el mouse. */
+@keyframes escalania-rebote {
+    0% { transform: rotate(0) translateY(0); }
+    30% { transform: rotate(-14deg) translateY(-5px); }
+    60% { transform: rotate(8deg) translateY(0); }
+    100% { transform: rotate(0) translateY(0); }
+}
+
+/* Un punto que recorre una línea, horizontal o vertical. */
+@keyframes escalania-recorrido-x {
+    0% { left: 0; opacity: 0; }
+    8%, 92% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+}
+@keyframes escalania-recorrido-y {
+    0% { top: 0; opacity: 0; }
+    8%, 92% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Cursor de texto del editor de código. */
+@keyframes escalania-cursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* Una cinta que se desliza a la izquierda. El contenido va duplicado: al
+   llegar a la mitad vuelve al inicio sin que se note el salto. */
+@keyframes escalania-deslizar {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* La palabra que se está diciendo en un subtítulo se pinta un momento. */
+@keyframes escalania-karaoke {
+    0%, 12% { color: var(--resalte); }
+    13%, 100% { color: inherit; }
+}
+
+/* Un punto que cruza una línea en la primera mitad del ciclo y espera la
+   segunda: dos líneas desfasadas medio ciclo se pasan el punto, como un relevo. */
+@keyframes escalania-relevo-x {
+    0% { left: 0; opacity: 0; }
+    4%, 46% { opacity: 1; }
+    50%, 100% { left: 100%; opacity: 0; }
+}
+@keyframes escalania-relevo-y {
+    0% { top: 0; opacity: 0; }
+    4%, 46% { opacity: 1; }
+    50%, 100% { top: 100%; opacity: 0; }
+}
+
+/* Un mensaje que sale del cuadro donde se escribe y sube a la conversación. */
+@keyframes escalania-enviar {
+    from { transform: translateY(48px) scale(0.94); }
+    to { transform: none; }
+}

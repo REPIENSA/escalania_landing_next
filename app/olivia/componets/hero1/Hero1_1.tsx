@@ -1,5 +1,5 @@
 import { Box, Button, List, ListItem, ListItemIcon, Typography } from '@mui/material';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 

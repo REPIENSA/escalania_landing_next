@@ -1,6 +1,6 @@
 import { Box, Button, Container, Grid, Typography } from '@mui/material';
 import Image from 'next/image';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import { CLIENTES_LOGOS } from './clientesLogos.data';
 import { Marquee } from './Marquee';
 

@@ -1,7 +1,5 @@
 import { Box, Container, Grid } from '@mui/material';
-import { paletaMarca } from '@/ui/theme/colores';
 import Hero2_1 from './Hero2_1';
-import { FormularioContacto } from '@/ui/componentes/formularioContacto/FormularioContacto';
 import Hero2_2 from './Hero2_2';
 
 

@@ -1,6 +1,6 @@
-import { Box, Button, Container } from '@mui/material';
+import { Box, Container } from '@mui/material';
 import Image from 'next/image';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 
 export default function TopHeader() {
     return (

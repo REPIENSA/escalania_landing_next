@@ -1,6 +1,6 @@
 import { Box, Container, Grid } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import Hero1_2 from './Hero1_2';
 import Hero1_1 from './Hero1_1';
 

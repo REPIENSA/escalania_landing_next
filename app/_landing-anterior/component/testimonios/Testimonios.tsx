@@ -1,5 +1,5 @@
 import { Box, Container, Typography, Grid } from '@mui/material';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import { TestimonioCard } from './TestimonioCard';
 import { TESTIMONIOS } from './Testimonios.data';
 import { CarruselPasos } from './CarruselPasos';

@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { tema } from "@/ui/theme/tema";
+import { tema } from "@/ui/tema";
+import { fuenteGeist } from "@/ui/tema/fuentes";
 import { URL_SITIO } from "@/infrastructure/seo/configuracionSitio";
 import "./globals.css";
+import "@/ui/tema/movimiento.css";
 import { ThemeProvider, CssBaseline } from '@mui/material';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
 import { MetaPixel } from "@/ui/componentes/metaPixel/MetaPixel";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   // Base para resolver las URLs absolutas que necesitan Open Graph y el sitemap.
@@ -39,7 +30,7 @@ interface PropsRootLayout {
 export default function RootLayout({ children }: Readonly<PropsRootLayout>) {
   return (
     <html lang="es">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className={fuenteGeist.variable}>
         <AppRouterCacheProvider>
           <ThemeProvider theme={tema}>
             <CssBaseline />

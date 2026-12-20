@@ -1,9 +1,6 @@
 import type { SvgIconComponent } from '@mui/icons-material';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import PsychologyIcon from '@mui/icons-material/Psychology';
-import TrendingUpIcon from '@mui/icons-material/TrendingUp';
-import AddReactionIcon from '@mui/icons-material/AddReaction';
 import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
 import EmojiEmotionsRoundedIcon from '@mui/icons-material/EmojiEmotionsRounded';
 

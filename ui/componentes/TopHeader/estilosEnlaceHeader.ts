@@ -1,7 +1,5 @@
 import type { SystemStyleObject } from '@mui/system';
 import type { Theme } from '@mui/material/styles';
-import { alpha } from '@mui/material/styles';
-import { paletaMarca } from '@/ui/theme/colores';
 
 /**
  * Estilo compartido por los enlaces y los botones de menú del header.
@@ -17,7 +15,7 @@ export function estilosEnlaceHeader(activo: boolean): SystemStyleObject<Theme> {
         borderRadius: 2,
         fontSize: '0.95rem',
         fontWeight: 500,
-        color: activo ? paletaMarca.principal : paletaMarca.textoPrincipal,
+        color: activo ? 'escalania.textoSobreOscuro' : 'escalania.textoSecundarioSobreOscuro',
         backgroundColor: 'transparent',
 
         '&::after': {
@@ -28,7 +26,8 @@ export function estilosEnlaceHeader(activo: boolean): SystemStyleObject<Theme> {
             bottom: 6,
             height: 2,
             borderRadius: 1,
-            backgroundColor: paletaMarca.principal,
+            // El header va todo en blanco y negro, sin acentos.
+            backgroundColor: 'escalania.textoSobreOscuro',
             transform: activo ? 'scaleX(1)' : 'scaleX(0)',
             transformOrigin: 'left center',
             transition: 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -36,8 +35,8 @@ export function estilosEnlaceHeader(activo: boolean): SystemStyleObject<Theme> {
 
         '@media (hover: hover)': {
             '&:hover': {
-                color: paletaMarca.principal,
-                backgroundColor: alpha(paletaMarca.principal, 0.06),
+                color: 'escalania.textoSobreOscuro',
+                backgroundColor: 'transparent',
                 '&::after': { transform: 'scaleX(1)' },
             },
         },

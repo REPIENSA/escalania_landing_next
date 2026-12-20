@@ -1,7 +1,7 @@
 import { FormularioContacto } from '@/ui/componentes/formularioContacto/FormularioContacto';
 import { Box, Card, Typography } from '@mui/material';
 import { Titulo } from '@/ui/componentes/Titulo';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 
 export default function Hero2_2() {
     return (

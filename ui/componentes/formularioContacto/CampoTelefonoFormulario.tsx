@@ -1,15 +1,12 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 
-import {
-    CODIGOS_PAIS_LATAM,
-    obtenerPaisPorIso,
-} from "./codigosPaisLatam.data";
-import { COLOR_ERROR_CAMPO, estilosCampoFormulario } from "./estilosCampo";
+import { obtenerPaisPorIso } from "./codigosPaisLatam.data";
+import { COLOR_ERROR_CAMPO, estilosCampoFormulario, type EstilosCampo } from "./estilosCampo";
+import { SelectorPais } from "./SelectorPais";
 
 interface PropsCampoTelefonoFormulario {
     label: string;
@@ -21,6 +18,8 @@ interface PropsCampoTelefonoFormulario {
     onChange: (value: string) => void;
     error?: boolean;
     helperText?: string;
+    /** Aspecto de los campos. Por defecto, el del formulario de Olivia. */
+    estilos?: EstilosCampo;
 }
 
 export function CampoTelefonoFormulario({
@@ -31,6 +30,7 @@ export function CampoTelefonoFormulario({
     onChange,
     error = false,
     helperText = "",
+    estilos = estilosCampoFormulario,
 }: PropsCampoTelefonoFormulario) {
     const pais = obtenerPaisPorIso(codigoPais);
     const maximoDigitos = Math.max(...pais.digitos);
@@ -44,56 +44,17 @@ export function CampoTelefonoFormulario({
     return (
         <Box>
             <Box sx={{ display: "flex", gap: 1, alignItems: "flex-start" }}>
-                <TextField
-                    select
+                <SelectorPais
                     value={pais.iso}
-                    onChange={(event) => onCodigoPaisChange(event.target.value)}
+                    onChange={onCodigoPaisChange}
+                    mostrar="codigo"
                     error={error}
                     sx={(theme) => ({
-                        ...estilosCampoFormulario(theme),
+                        ...estilos(theme),
                         width: { xs: 118, sm: 132 },
                         flexShrink: 0,
                     })}
-                    slotProps={{
-                        // Sin etiqueta visible (el prefijo ya se explica solo),
-                        // pero el lector de pantalla necesita saber qué es. Va en
-                        // htmlInput para que aterrice en el combobox y no en el
-                        // div contenedor.
-                        htmlInput: { "aria-label": "País" },
-                        select: {
-                            renderValue: (seleccionado) => {
-                                const elegido = obtenerPaisPorIso(
-                                    String(seleccionado)
-                                );
-                                return `${elegido.bandera} ${elegido.codigo}`;
-                            },
-                            MenuProps: {
-                                slotProps: {
-                                    paper: { sx: { maxHeight: 320 } },
-                                },
-                            },
-                        },
-                    }}
-                >
-                    {CODIGOS_PAIS_LATAM.map((opcion) => (
-                        <MenuItem key={opcion.iso} value={opcion.iso}>
-                            <Box
-                                component="span"
-                                sx={{ mr: 1 }}
-                                aria-hidden="true"
-                            >
-                                {opcion.bandera}
-                            </Box>
-                            {opcion.nombre}
-                            <Box
-                                component="span"
-                                sx={{ ml: 1, opacity: 0.6 }}
-                            >
-                                {opcion.codigo}
-                            </Box>
-                        </MenuItem>
-                    ))}
-                </TextField>
+                />
 
                 <TextField
                     fullWidth
@@ -103,7 +64,7 @@ export function CampoTelefonoFormulario({
                     autoComplete="tel-national"
                     inputMode="numeric"
                     error={error}
-                    sx={estilosCampoFormulario}
+                    sx={estilos}
                     slotProps={{
                         htmlInput: {
                             maxLength: maximoDigitos,

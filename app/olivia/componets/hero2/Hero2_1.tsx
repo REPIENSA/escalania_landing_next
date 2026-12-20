@@ -1,6 +1,5 @@
 import { Box, Typography } from '@mui/material';
-import { alpha } from "@mui/material/styles";
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import { Titulo } from '@/ui/componentes/Titulo';
 
 interface Paso {

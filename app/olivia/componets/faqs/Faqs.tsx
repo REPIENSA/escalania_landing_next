@@ -1,5 +1,4 @@
-import { Box, Button, Container, Typography } from '@mui/material';
-import { paletaMarca } from '@/ui/theme/colores';
+import { Box, Container, Typography } from '@mui/material';
 import { FAQS, ID_FAQ_ABIERTA_POR_DEFECTO } from './Faqs.data';
 import { ListaFaqs } from './ListaFaqs';
 

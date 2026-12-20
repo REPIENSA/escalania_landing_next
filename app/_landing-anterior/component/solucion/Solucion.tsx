@@ -1,5 +1,5 @@
 import { Box, Container, Grid } from '@mui/material';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import Imagenes from './Imagenes';
 import Atributos from './Atributos';
 

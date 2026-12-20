@@ -3,9 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Box, Button, Container } from '@mui/material';
-import { alpha } from '@mui/material/styles';
-import { paletaMarca } from '@/ui/theme/colores';
+import { Box, Button } from '@mui/material';
+import { colores } from '@/ui/tema/colores';
+import { tamanos } from '@/ui/tema/tamanos';
 import { CTA_HEADER, ITEMS_NAVEGACION } from './navegacion.data';
 import { estilosEnlaceHeader } from './estilosEnlaceHeader';
 import { MenuDesplegable } from './MenuDesplegable';
@@ -28,20 +28,21 @@ export function TopHeader() {
                 position: 'sticky',
                 top: 0,
                 zIndex: (theme) => theme.zIndex.appBar,
-                px: { xs: 2, md: 4, lg: 12 },
-                backgroundColor:paletaMarca.fondo1,
-                backdropFilter: 'blur(14px)',
-                WebkitBackdropFilter: 'blur(14px)',
+                px: tamanos.margenLateral,
+                bgcolor: 'escalania.fondoOscuro',
+                color: 'escalania.textoSobreOscuro',
+                borderBottom: '1px solid',
+                borderColor: 'escalania.bordeSobreOscuro',
             }}
         >
-            <Container maxWidth="xl">
+            <Box sx={{ maxWidth: tamanos.anchoMaximo, mx: 'auto' }}>
                 <Box
                     sx={{
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         gap: 6,
-                        minHeight: { xs: 64, md: 76 },
+                        minHeight: tamanos.altoHeader,
                     }}
                 >
                     <Link href="/" aria-label="Escalania, ir al inicio" style={{ display: 'flex', flexShrink: 0 }}>
@@ -81,7 +82,7 @@ export function TopHeader() {
                             ),
                         )}
 
-                        <Button href={CTA_HEADER.href} size="small" sx={{ ml: 2, minHeight: 44, px: 3, fontSize: '0.95rem' }}>
+                        <Button href={CTA_HEADER.href} size="small" color="secondary" sx={{ ml: 2, '--relleno': colores.superficieClara }}>
                             {CTA_HEADER.etiqueta}
                         </Button>
                     </Box>
@@ -90,7 +91,7 @@ export function TopHeader() {
                         <MenuMovil rutaActual={rutaActual} />
                     </Box>
                 </Box>
-            </Container>
+            </Box>
         </Box>
     );
 }

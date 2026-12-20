@@ -1,15 +1,7 @@
 // src/infrastructure/contacto/mappers/mapSolicitudContactoAGmailHtml.ts
 
 import { SolicitudContacto } from "@/domain/contacto/entities/SolicitudContacto";
-
-function escaparHtml(value: string): string {
-    return value
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
+import { escaparHtml } from "@/infrastructure/shared/escaparHtml";
 
 export function mapSolicitudContactoAGmailHtml(
     solicitudContacto: SolicitudContacto

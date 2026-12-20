@@ -1,6 +1,7 @@
 // ui/componentes/formularioContacto/estilosCampo.ts
 
 import { alpha, Theme } from "@mui/material/styles";
+import type { SystemStyleObject } from "@mui/system";
 
 export const COLOR_ERROR_CAMPO = "#b3261e";
 
@@ -43,3 +44,6 @@ export const estilosCampoFormulario = (theme: Theme) => ({
         mt: 0.8,
     },
 });
+
+/** Función de estilos que aceptan los campos para cambiar de aspecto. */
+export type EstilosCampo = (theme: Theme) => SystemStyleObject<Theme>;

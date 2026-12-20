@@ -1,7 +1,5 @@
 import { Box, Container, Grid } from '@mui/material';
-import { paletaMarca } from '@/ui/theme/colores';
 import QueEs_1 from './QueEs_1';
-import { FormularioContacto } from '@/ui/componentes/formularioContacto/FormularioContacto';
 import QueEs_2 from './QueEs_2';
 
 

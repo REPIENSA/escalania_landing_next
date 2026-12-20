@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 import { CardCambiante } from '@/ui/componentes/cards/CardCambiante';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import Image from 'next/image';
 
 export default function Imagenes() {

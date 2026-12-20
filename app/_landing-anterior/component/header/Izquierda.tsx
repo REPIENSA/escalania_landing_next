@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 
 export default function Izquierda() {
     return (

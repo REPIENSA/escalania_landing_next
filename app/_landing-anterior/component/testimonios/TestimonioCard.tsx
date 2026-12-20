@@ -1,7 +1,7 @@
 import { Box, Typography, Avatar } from '@mui/material';
 import StarIcon from '@mui/icons-material/Star';
 import { alpha } from '@mui/material/styles';
-import { paletaMarca } from '@/ui/theme/colores';
+import { paletaMarca } from '@/ui/tema/legado';
 import { Testimonio } from './Testimonios.data';
 
 interface TestimonioCardProps {

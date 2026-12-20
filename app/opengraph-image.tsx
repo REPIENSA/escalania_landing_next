@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { paletaMarca } from "@/ui/theme/colores";
+import { paletaMarca } from "@/ui/tema/legado";
 
 export const alt = "Escalania · Agentes de IA para WhatsApp, Instagram y Facebook";
 export const size = { width: 1200, height: 630 };
