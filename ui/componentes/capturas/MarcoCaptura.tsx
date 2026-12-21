@@ -12,7 +12,8 @@ export interface PropsCaptura {
 }
 
 interface PropsMarcoCaptura extends PropsCaptura {
-    children: ReactNode;
+    /** Sin contenido, queda la captura en blanco. */
+    children?: ReactNode;
     sx?: SxProps<Theme>;
 }
 

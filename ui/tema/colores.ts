@@ -86,6 +86,19 @@ export const coloresApps = {
         texto: '#202124',
         textoSecundario: '#70757a',
         fondoRespuesta: '#f1f3f4',
+        /**
+         * Mapa de la búsqueda de Caza Clientes, todo en grises para no sumar
+         * colores a la marca: el único color es el pin rosa de la empresa.
+         */
+        mapa: '#f1f1f1',
+        calle: '#ffffff',
+        avenida: '#ffffff',
+        bordeAvenida: '#d4d4d4',
+        manzana: '#e3e3e3',
+        parque: '#dadada',
+        arbol: '#c2c2c2',
+        nombreCalle: '#737373',
+        pin: '#a3a3a3',
     },
     /** Editor de código oscuro de la portada de Nosotros. */
     editor: {
@@ -111,4 +124,29 @@ export const coloresApps = {
         textoSecundario: '#737373',
         borde: '#dbdbdb',
     },
+} as const;
+
+/**
+ * Grises de la ilustración 3D de la oficina virtual (portada de Nosotros).
+ * Fondo negro y trazo blanco, con una escala de grises para dar volumen; el
+ * color lo ponen solo los acentos verde y rosa.
+ */
+export const coloresIlustracion = {
+    fondo: '#0a0a0a',
+    borde: '#27272a',
+    muroIzquierdo: '#161618',
+    muroDerecho: '#1d1d20',
+    piso: '#101012',
+    reticula: '#232326',
+    sombra: 'rgba(0, 0, 0, 0.55)',
+    relleno: '#1f1f23',
+    rellenoClaro: '#2e2e33',
+    rellenoOscuro: '#141417',
+    gris: '#71717a',
+    grisClaro: '#a1a1aa',
+    pantalla: '#050505',
+    linea: '#e4e4e7',
+    texto: '#fafafa',
+    /** La maceta roja de la planta, el único rojo de la oficina. */
+    maceta: '#dc2626',
 } as const;

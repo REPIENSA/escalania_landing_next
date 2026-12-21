@@ -3,7 +3,7 @@ import type { SolicitarReunionEntradaDto } from '@/application/agenda/dtos/Solic
 import { SolicitarReunionUseCase } from '@/application/agenda/usecases/SolicitarReunionUseCase';
 import { ErrorDeDominio } from '@/domain/shared/errors/ErrorDeDominio';
 import { GmailNotificadorDeReuniones } from '@/infrastructure/agenda/services/GmailNotificadorDeReuniones';
-import { obtenerCorreoConfiguracion } from '@/infrastructure/contacto/configuracion/correoConfiguracion';
+import { obtenerCorreoConfiguracion } from '@/infrastructure/shared/correo/correoConfiguracion';
 
 const MENSAJE_ERROR_INESPERADO =
     'No pudimos enviar tu mensaje en este momento. Vuelve a intentarlo en unos minutos.';
@@ -17,7 +17,6 @@ const esObjeto = (valor: unknown): valor is Record<string, unknown> =>
 /** Da forma a lo que llega del navegador. Si los valores sirven o no, lo decide el dominio. */
 function leerEntrada(body: Record<string, unknown>): SolicitarReunionEntradaDto {
     const texto = (valor: unknown) => (typeof valor === 'string' ? valor : '');
-    const lista = (valor: unknown) => (Array.isArray(valor) ? valor : []);
 
     return {
         nombreApellidos: texto(body.nombreApellidos),
@@ -28,8 +27,6 @@ function leerEntrada(body: Record<string, unknown>): SolicitarReunionEntradaDto 
         ubicacion: esObjeto(body.ubicacion)
             ? { pais: texto(body.ubicacion.pais), ciudad: texto(body.ubicacion.ciudad) }
             : null,
-        dias: lista(body.dias).map(String),
-        franjas: lista(body.franjas).map(Number),
     };
 }
 

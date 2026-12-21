@@ -1,13 +1,13 @@
 import { Box, Button, Typography } from '@mui/material';
+import { FlechaViva } from '@/ui/componentes/FlechaViva';
+import { coloresEstacion } from '@/ui/componentes/coloresFlecha';
 import type { SvgIconComponent } from '@mui/icons-material';
-import EastRoundedIcon from '@mui/icons-material/EastRounded';
-import SouthRoundedIcon from '@mui/icons-material/SouthRounded';
 import type { IdInteres } from '@/domain/agenda/value-objects/Interes';
 import { Seccion, colorSecundario } from '@/ui/componentes/Seccion';
 import { EncabezadoSeccion } from '@/ui/componentes/EncabezadoSeccion';
 import { ACCION_DEMO, enlaceDemo } from '@/ui/componentes/acciones.data';
-import { animacionRecorrido, rebote } from '@/ui/tema/movimiento';
-import { colorAcento, colorSobreAcento, type Acento } from './acento';
+import { rebote } from '@/ui/tema/movimiento';
+import { colorAcento, type Acento } from './acento';
 
 /** Diámetro del círculo de cada momento. La línea pasa por su centro. */
 const CIRCULO = 56;
@@ -26,18 +26,18 @@ interface PropsUnDiaServicio {
     /** El equipo de la página: la demo se abre con su mensaje ya elegido. */
     interes: IdInteres;
     acento: Acento;
-    /** El título se parte en tres para pintar "tu" con el acento: la oficina es del cliente. */
+    /** El título se parte en tres para pintar "tu" con el acento: el equipo es del cliente. */
     titulo: { antes: string; resalte: string; despues: string };
     texto: string;
     momentos: MomentoDia[];
 }
 
 /**
- * Un día con tu oficina virtual: cinco momentos en fila (en columna en
+ * Un día con tu equipo de IA: cinco momentos en fila (en columna en
  * móvil) unidos por una línea que pasa el último y termina en flecha, porque
- * al día siguiente vuelve a empezar; un punto del acento la recorre. El
- * acento pinta también el "tu" del título y el círculo de cada momento, que
- * lleva su ícono y, en lugar de número, cuándo pasa. Es la misma sección en
+ * al día siguiente vuelve a empezar; un bocado negro la recorre. El acento
+ * pinta el "tu" del título; el círculo de cada momento es negro y lleva su
+ * ícono y, en lugar de número, cuándo pasa. Es la misma sección en
  * todas las páginas de servicio. Al final, el botón de la demo.
  */
 export function UnDiaServicio({ interes, acento, titulo, texto, momentos }: PropsUnDiaServicio) {
@@ -72,11 +72,13 @@ export function UnDiaServicio({ interes, acento, titulo, texto, momentos }: Prop
                     gap: { xs: 5, lg: 4 },
                 }}
             >
-                <Box
-                    aria-hidden="true"
+                <FlechaViva
+                    horizontalDesde="lg"
+                    fondo="claro"
+                    duracionS={5}
+                    estaciones=".circulo-momento"
                     sx={{
                         position: 'absolute',
-                        bgcolor: 'escalania.textoSobreClaro',
                         top: { xs: CIRCULO / 2, lg: CIRCULO / 2 - GROSOR / 2 },
                         left: { xs: CIRCULO / 2 - GROSOR / 2, lg: CIRCULO / 2 },
                         right: { xs: 'auto', lg: 12 },
@@ -84,36 +86,7 @@ export function UnDiaServicio({ interes, acento, titulo, texto, momentos }: Prop
                         width: { xs: GROSOR, lg: 'auto' },
                         height: { xs: 'auto', lg: GROSOR },
                     }}
-                >
-                    <Box
-                        sx={{
-                            position: 'absolute',
-                            width: 16,
-                            height: 16,
-                            borderRadius: '50%',
-                            bgcolor: color,
-                            top: { xs: 0, lg: '50%' },
-                            left: { xs: '50%', lg: 0 },
-                            transform: 'translate(-50%, -50%)',
-                            ...animacionRecorrido('y', 5),
-                            '@media (min-width: 1200px)': animacionRecorrido('x', 5),
-                        }}
-                    />
-                    <Box
-                        sx={{
-                            position: 'absolute',
-                            display: 'flex',
-                            color: 'escalania.textoSobreClaro',
-                            right: { lg: -12 },
-                            top: { lg: -11 },
-                            bottom: { xs: -10, lg: 'auto' },
-                            left: { xs: -11, lg: 'auto' },
-                        }}
-                    >
-                        <EastRoundedIcon sx={{ display: { xs: 'none', lg: 'block' } }} />
-                        <SouthRoundedIcon sx={{ display: { xs: 'block', lg: 'none' } }} />
-                    </Box>
-                </Box>
+                />
 
                 {momentos.map(({ id, cuando, titulo: tituloMomento, texto: textoMomento, Icono }) => (
                     <Box
@@ -129,14 +102,14 @@ export function UnDiaServicio({ interes, acento, titulo, texto, momentos }: Prop
                     >
                         <Box
                             aria-hidden="true"
+                            className="circulo-momento"
                             sx={{
                                 width: CIRCULO,
                                 height: CIRCULO,
                                 borderRadius: '50%',
                                 display: 'grid',
                                 placeItems: 'center',
-                                bgcolor: color,
-                                color: colorSobreAcento(acento),
+                                ...coloresEstacion('claro'),
                             }}
                         >
                             <Icono className="icono-momento" sx={{ fontSize: 28 }} />

@@ -5,7 +5,7 @@
  * Pendiente: reemplazarlo por una captura real cuando la tengamos.
  */
 export const CAPTURA_WHATSAPP = {
-    contacto: 'Olivia',
+    contacto: 'tu_marca',
     estado: 'en línea',
     fecha: 'HOY',
     /** Patrón de dibujitos propio, al estilo del fondo de los chats. */

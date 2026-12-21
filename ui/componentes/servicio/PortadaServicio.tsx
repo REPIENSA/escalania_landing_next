@@ -53,7 +53,7 @@ export function PortadaServicio({ interes, acento, Icono, producto, titular, baj
                     </Typography>
                 </Box>
 
-                <Typography variant="titular" component="h1" sx={{ fontWeight: 700 }}>
+                <Typography variant="h1">
                     {titular}
                 </Typography>
 

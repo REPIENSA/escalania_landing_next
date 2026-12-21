@@ -26,18 +26,15 @@ declare module '@mui/material/styles' {
         marca?: Partial<Palette['marca']>;
     }
     interface TypographyVariants {
-        titular: CSSProperties;
         cifra: CSSProperties;
     }
     interface TypographyVariantsOptions {
-        titular?: CSSProperties;
         cifra?: CSSProperties;
     }
 }
 
 declare module '@mui/material/Typography' {
     interface TypographyPropsVariantOverrides {
-        titular: true;
         cifra: true;
     }
 }
@@ -75,7 +72,7 @@ export const tema = createTheme({
         MuiButton: boton,
         MuiTypography: {
             defaultProps: {
-                variantMapping: { titular: 'h1', cifra: 'p' },
+                variantMapping: { cifra: 'p' },
             },
         },
     },

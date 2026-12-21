@@ -1,4 +1,3 @@
-import { hoyEnPeru } from '@/domain/agenda/services/calendario';
 import { crearSolicitudReunion } from '@/domain/agenda/services/CrearSolicitudReunion';
 import type { SolicitarReunionEntradaDto } from '../dtos/SolicitarReunionEntradaDto';
 import type { SolicitarReunionSalidaDto } from '../dtos/SolicitarReunionSalidaDto';
@@ -16,7 +15,7 @@ export class SolicitarReunionUseCase {
     }
 
     public async ejecutar(entrada: SolicitarReunionEntradaDto): Promise<SolicitarReunionSalidaDto> {
-        const solicitud = crearSolicitudReunion(entrada, hoyEnPeru());
+        const solicitud = crearSolicitudReunion(entrada);
 
         await this.notificador.notificar(solicitud);
 

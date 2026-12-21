@@ -4,17 +4,12 @@ import type { TypographyVariantsOptions } from '@mui/material/styles';
  * Tamaños responsive con `clamp()`: crecen con el ancho de la pantalla entre
  * un mínimo y un máximo, sin escribir un breakpoint por cada variante.
  *
- * `titular` es el gigante de la portada, de lado a lado de la pantalla.
- * `cifra` es para los números grandes en fila.
+ * `cifra` es para los números grandes en fila: crece menos que el h1 en
+ * escritorio, más en móvil, y sus dígitos miden lo mismo para que el conteo
+ * animado no baile.
  */
 export const tipografia: TypographyVariantsOptions = {
     fontFamily: 'var(--font-geist-sans), Arial, sans-serif',
-
-    titular: {
-        fontWeight: 800,
-        fontSize: 'clamp(2.3rem, 6.1vw, 6.6rem)',
-        lineHeight: '1',
-    },
 
     cifra: {
         fontWeight: 900,

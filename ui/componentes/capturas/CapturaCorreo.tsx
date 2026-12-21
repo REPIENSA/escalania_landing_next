@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Box } from '@mui/material';
+import type { SxProps, Theme } from '@mui/material/styles';
 import ArchiveOutlinedIcon from '@mui/icons-material/ArchiveOutlined';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import MarkEmailUnreadOutlinedIcon from '@mui/icons-material/MarkEmailUnreadOutlined';
@@ -24,6 +25,10 @@ export interface DatosCorreo {
 interface PropsCapturaCorreo extends PropsCaptura, DatosCorreo {
     /** El cuerpo del correo. Puede llevar marcas propias, como números de referencia. */
     children: ReactNode;
+    /** Lo que va al pie en lugar del botón "Responder", como el aviso de un borrador listo. */
+    pie?: ReactNode;
+    /** Estilos del marco, por ejemplo para que llene el alto de su celda. El cuerpo crece y el pie queda abajo. */
+    sx?: SxProps<Theme>;
 }
 
 /**
@@ -31,9 +36,9 @@ interface PropsCapturaCorreo extends PropsCaptura, DatosCorreo {
  * herramientas, asunto, remitente y cuerpo. El cuerpo llega como children
  * para que cada página lo arme a su manera.
  */
-export function CapturaCorreo({ asunto, remitente, para, hora, carpeta, retrasoS, children }: PropsCapturaCorreo) {
+export function CapturaCorreo({ asunto, remitente, para, hora, carpeta, retrasoS, children, pie, sx }: PropsCapturaCorreo) {
     return (
-        <MarcoCaptura retrasoS={retrasoS} sx={{ color: gm.texto }}>
+        <MarcoCaptura retrasoS={retrasoS} sx={[{ color: gm.texto, display: 'flex', flexDirection: 'column' }, ...(Array.isArray(sx) ? sx : [sx])]}>
             {/* Franja de cuatro colores arriba: la pista visual de que es Gmail. */}
             <Box sx={{ display: 'flex', height: 4 }}>
                 {[gm.azul, gm.rojo, gm.amarillo, gm.verde].map((color) => (
@@ -80,26 +85,28 @@ export function CapturaCorreo({ asunto, remitente, para, hora, carpeta, retrasoS
                 </Box>
             </Box>
 
-            <Box sx={{ px: 2, pt: 0.5, pb: 2 }}>{children}</Box>
+            <Box sx={{ px: 2, pt: 0.5, pb: 2, flexGrow: 1 }}>{children}</Box>
 
             <Box sx={{ display: 'flex', px: 2, pb: 2 }}>
-                <Box
-                    sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 0.5,
-                        px: 1.5,
-                        py: 0.5,
-                        border: '1px solid',
-                        borderColor: gm.borde,
-                        borderRadius: tamanos.radios.boton,
-                        fontSize: letra.chico,
-                        fontWeight: 500,
-                    }}
-                >
-                    <ReplyOutlinedIcon sx={{ fontSize: 16 }} />
-                    Responder
-                </Box>
+                {pie ?? (
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 0.5,
+                            px: 1.5,
+                            py: 0.5,
+                            border: '1px solid',
+                            borderColor: gm.borde,
+                            borderRadius: tamanos.radios.boton,
+                            fontSize: letra.chico,
+                            fontWeight: 500,
+                        }}
+                    >
+                        <ReplyOutlinedIcon sx={{ fontSize: 16 }} />
+                        Responder
+                    </Box>
+                )}
             </Box>
         </MarcoCaptura>
     );

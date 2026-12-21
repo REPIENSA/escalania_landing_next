@@ -2,8 +2,10 @@
 import { Box } from '@mui/material';
 
 export const metadata = {
-    title: 'Escalania | Olivia, el agente  de IA para spas y centros esteticos',
-	description:'Agente de Inteligencia Artifical conversacional especializado en spas y centros esteticos',
+    title: 'Escalania | Olivia, el agente de IA para spas y centros estéticos',
+    description: 'Agente de inteligencia artificial conversacional especializado en spas y centros estéticos.',
+    // Por ahora no se indexa (Paul, 21 dic): sigue publicada para quien tenga el enlace.
+    robots: { index: false, follow: true },
 };
 
 import Hero1 from './componets/hero1/Hero1';

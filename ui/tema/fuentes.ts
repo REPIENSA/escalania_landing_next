@@ -2,7 +2,7 @@ import { Geist } from 'next/font/google';
 
 /**
  * Una sola familia para todo el sitio: Geist. Es variable, así que el mismo
- * archivo sirve del peso 400 del texto al 900 del titular gigante.
+ * archivo sirve del peso 400 del texto al 900 de las cifras grandes.
  *
  * `variable` expone la fuente como variable CSS; `tipografia.ts` la usa.
  */

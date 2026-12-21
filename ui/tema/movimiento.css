@@ -2,9 +2,10 @@
  * Keyframes del sitio. Viven en CSS porque los componentes de servidor no
  * pueden llamar a keyframes() de MUI. Se usan desde movimiento.ts.
  */
+/* Cuánto sube se ajusta con --flotar en un contenedor (por defecto, 10px). */
 @keyframes escalania-flotar {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(calc(-1 * var(--flotar, 10px))); }
 }
 
 /* Rebote de un ícono al pasar el mouse. */
@@ -13,18 +14,6 @@
     30% { transform: rotate(-14deg) translateY(-5px); }
     60% { transform: rotate(8deg) translateY(0); }
     100% { transform: rotate(0) translateY(0); }
-}
-
-/* Un punto que recorre una línea, horizontal o vertical. */
-@keyframes escalania-recorrido-x {
-    0% { left: 0; opacity: 0; }
-    8%, 92% { opacity: 1; }
-    100% { left: 100%; opacity: 0; }
-}
-@keyframes escalania-recorrido-y {
-    0% { top: 0; opacity: 0; }
-    8%, 92% { opacity: 1; }
-    100% { top: 100%; opacity: 0; }
 }
 
 /* Cursor de texto del editor de código. */
@@ -46,21 +35,180 @@
     13%, 100% { color: inherit; }
 }
 
-/* Un punto que cruza una línea en la primera mitad del ciclo y espera la
-   segunda: dos líneas desfasadas medio ciclo se pasan el punto, como un relevo. */
-@keyframes escalania-relevo-x {
-    0% { left: 0; opacity: 0; }
-    4%, 46% { opacity: 1; }
-    50%, 100% { left: 100%; opacity: 0; }
-}
-@keyframes escalania-relevo-y {
-    0% { top: 0; opacity: 0; }
-    4%, 46% { opacity: 1; }
-    50%, 100% { top: 100%; opacity: 0; }
-}
-
 /* Un mensaje que sale del cuadro donde se escribe y sube a la conversación. */
 @keyframes escalania-enviar {
     from { transform: translateY(48px) scale(0.94); }
     to { transform: none; }
+}
+
+/* Una estrellita que salta desde la punta de una cifra al terminar de contar
+   y se apaga. Cada una sale hacia su lado con --dx y --dy. */
+@keyframes escalania-estrella {
+    0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+    35% { transform: translate(calc(-50% + var(--dx) * 0.7), calc(-50% + var(--dy) * 0.7)) scale(1) rotate(40deg); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.4) rotate(90deg); opacity: 0; }
+}
+
+/* Las manos de un agente sobre el teclado, que suben y bajan. */
+@keyframes escalania-teclear {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.5px); }
+}
+
+/* Patitas y cola: un vaivén corto. */
+@keyframes escalania-vaiven {
+    0%, 100% { transform: rotate(-18deg); }
+    50% { transform: rotate(18deg); }
+}
+
+/* Una aguja de reloj que da la vuelta. */
+@keyframes escalania-girar {
+    to { transform: rotate(360deg); }
+}
+
+/* El pulso que recorre la línea de vida de la portada. La línea mide 100
+   (pathLength) y el pulso 12: entra por la izquierda y sale por la derecha. */
+@keyframes escalania-pulso {
+    from { stroke-dashoffset: 12; }
+    to { stroke-dashoffset: -100; }
+}
+
+/* Caza Clientes, la búsqueda bajo la portada. Todo va en un mismo ciclo
+   (18 s en la página): la lupa busca hasta el 24 %, se queda sobre la
+   empresa y cada pieza entra en su tramo. Al 73 % todo está a la vista y se
+   queda quieto unos 3 segundos; al 94 % se va todo junto y vuelve a empezar. */
+@keyframes escalania-lupa-buscar {
+    0% { left: 16%; top: 70%; }
+    6% { left: 34%; top: 28%; }
+    12% { left: 80%; top: 30%; }
+    18% { left: 76%; top: 74%; }
+    24%, 90% { left: 58%; top: 46%; }
+    100% { left: 16%; top: 70%; }
+}
+
+@keyframes escalania-pin-hallado {
+    0%, 23% { transform: translate(-50%, -100%) scale(1); filter: grayscale(1); }
+    26%, 90% { transform: translate(-50%, -100%) scale(1.3); filter: grayscale(0); }
+    94%, 100% { transform: translate(-50%, -100%) scale(1); filter: grayscale(1); }
+}
+
+@keyframes escalania-aparecer-26 {
+    0%, 26% { opacity: 0; transform: translateY(6px); }
+    29%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-26 {
+    0%, 26% { clip-path: inset(0 100% 0 0); }
+    30%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-30 {
+    0%, 30% { opacity: 0; transform: translateY(6px); }
+    33%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-30 {
+    0%, 30% { clip-path: inset(0 100% 0 0); }
+    34%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-34 {
+    0%, 34% { opacity: 0; transform: translateY(6px); }
+    37%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-34 {
+    0%, 34% { clip-path: inset(0 100% 0 0); }
+    38%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-38 {
+    0%, 38% { opacity: 0; transform: translateY(6px); }
+    41%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-38 {
+    0%, 38% { clip-path: inset(0 100% 0 0); }
+    42%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-42 {
+    0%, 42% { opacity: 0; transform: translateY(6px); }
+    45%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-42 {
+    0%, 42% { clip-path: inset(0 100% 0 0); }
+    46%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-46 {
+    0%, 46% { opacity: 0; transform: translateY(6px); }
+    49%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-46 {
+    0%, 46% { clip-path: inset(0 100% 0 0); }
+    50%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-50 {
+    0%, 50% { opacity: 0; transform: translateY(6px); }
+    53%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-50 {
+    0%, 50% { clip-path: inset(0 100% 0 0); }
+    54%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-54 {
+    0%, 54% { opacity: 0; transform: translateY(6px); }
+    57%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-54 {
+    0%, 54% { clip-path: inset(0 100% 0 0); }
+    58%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-58 {
+    0%, 58% { opacity: 0; transform: translateY(6px); }
+    61%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-58 {
+    0%, 58% { clip-path: inset(0 100% 0 0); }
+    62%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-62 {
+    0%, 62% { opacity: 0; transform: translateY(6px); }
+    65%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-62 {
+    0%, 62% { clip-path: inset(0 100% 0 0); }
+    66%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-66 {
+    0%, 66% { opacity: 0; transform: translateY(6px); }
+    69%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-66 {
+    0%, 66% { clip-path: inset(0 100% 0 0); }
+    70%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@keyframes escalania-aparecer-70 {
+    0%, 70% { opacity: 0; transform: translateY(6px); }
+    73%, 90% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes escalania-escribir-70 {
+    0%, 70% { clip-path: inset(0 100% 0 0); }
+    74%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
 }

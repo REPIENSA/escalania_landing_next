@@ -3,11 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Box } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
+import { EstallidoEstrellas } from './EstallidoEstrellas';
 
 interface PropsNumeroAnimado {
     numero: number;
     prefijo?: string;
     sufijo?: string;
+    /** Al terminar de contar, saltan unas estrellitas desde la punta del número. */
+    estrellas?: boolean;
 }
 
 const DURACION_MS = 1600;
@@ -22,9 +25,10 @@ function frenar(t: number) {
  * el número final (lo leen Google y los lectores de pantalla), y quien pide
  * menos movimiento lo ve quieto.
  */
-export function NumeroAnimado({ numero, prefijo = '', sufijo = '' }: PropsNumeroAnimado) {
+export function NumeroAnimado({ numero, prefijo = '', sufijo = '', estrellas = false }: PropsNumeroAnimado) {
     const ref = useRef<HTMLSpanElement>(null);
     const [valor, setValor] = useState(numero);
+    const [termino, setTermino] = useState(false);
 
     useEffect(() => {
         const elemento = ref.current;
@@ -44,6 +48,7 @@ export function NumeroAnimado({ numero, prefijo = '', sufijo = '' }: PropsNumero
                     const t = Math.min((ahora - inicio) / DURACION_MS, 1);
                     setValor(Math.round(frenar(t) * numero));
                     if (t < 1) cuadro = requestAnimationFrame(avanzar);
+                    else setTermino(true);
                 };
                 cuadro = requestAnimationFrame(avanzar);
             },
@@ -60,11 +65,12 @@ export function NumeroAnimado({ numero, prefijo = '', sufijo = '' }: PropsNumero
 
     const texto = `${prefijo}${numero}${sufijo}`;
     return (
-        <span ref={ref}>
+        <Box component="span" ref={ref} sx={{ position: 'relative', display: 'inline-block' }}>
             <span aria-hidden="true">{`${prefijo}${valor}${sufijo}`}</span>
+            {estrellas && termino && <EstallidoEstrellas />}
             <Box component="span" sx={visuallyHidden}>
                 {texto}
             </Box>
-        </span>
+        </Box>
     );
 }

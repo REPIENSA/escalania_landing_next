@@ -7,8 +7,4 @@ export interface SolicitarReunionEntradaDto {
     interes: string;
     detalle: string;
     ubicacion: { pais: string; ciudad: string } | null;
-    /** Como "AAAA-MM-DD". */
-    dias: string[];
-    /** Hora de inicio en formato de 24, hora de Perú. */
-    franjas: number[];
 }

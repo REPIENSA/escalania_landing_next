@@ -1,5 +1,6 @@
 import { ErrorDeDominio } from '@/domain/shared/errors/ErrorDeDominio';
 
+export const LARGO_MINIMO_CIUDAD = 2;
 const LARGO_MAXIMO = 80;
 
 /** País y ciudad de un local. */
@@ -11,7 +12,7 @@ export class Ubicacion {
         this.pais = pais.trim();
         this.ciudad = ciudad.trim();
 
-        if (!this.pais || !this.ciudad) {
+        if (!this.pais || this.ciudad.length < LARGO_MINIMO_CIUDAD) {
             throw new ErrorDeDominio('Dinos el país y la ciudad.');
         }
 

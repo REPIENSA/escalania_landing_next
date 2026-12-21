@@ -2,8 +2,7 @@ import { ErrorDeDominio } from '@/domain/shared/errors/ErrorDeDominio';
 import type { SolicitudContacto } from '@/domain/contacto/entities/SolicitudContacto';
 import { esCuentaDeRedSocial } from '../services/cuentaRedSocial';
 import type { Detalle } from '../value-objects/Detalle';
-import type { HorarioTentativo } from '../value-objects/HorarioTentativo';
-import type { Interes } from '../value-objects/Interes';
+import { pideCuenta, pideUbicacion, type Interes } from '../value-objects/Interes';
 import type { Ubicacion } from '../value-objects/Ubicacion';
 
 export interface SolicitudReunionProps {
@@ -11,32 +10,30 @@ export interface SolicitudReunionProps {
     contacto: SolicitudContacto;
     interes: Interes;
     detalle: Detalle;
-    /** Obligatoria para 5 Estrellas; los demás no la dejan. */
+    /** Solo la dejan los intereses que la piden, como 5 Estrellas. */
     ubicacion: Ubicacion | null;
-    horario: HorarioTentativo;
 }
 
-/** Alguien quiere una reunión: quién es, por qué nos escribe y cuándo podría. */
+/** Alguien quiere una reunión: quién es y por qué nos escribe. El día y la hora se coordinan después. */
 export class SolicitudReunion {
     public readonly contacto: SolicitudContacto;
     public readonly interes: Interes;
     public readonly detalle: Detalle;
     public readonly ubicacion: Ubicacion | null;
-    public readonly horario: HorarioTentativo;
 
     constructor(props: SolicitudReunionProps) {
-        if (props.interes.id === 'reels' && !esCuentaDeRedSocial(props.detalle.value)) {
+        if (pideCuenta(props.interes.id) && !esCuentaDeRedSocial(props.detalle.value)) {
             throw new ErrorDeDominio('Escribe tu cuenta de Instagram o TikTok, por ejemplo @tunegocio.');
         }
 
-        if (props.interes.id === 'cinco-estrellas' && !props.ubicacion) {
+        if (pideUbicacion(props.interes.id) && !props.ubicacion) {
             throw new ErrorDeDominio('Dinos en qué ciudad está tu restaurante.');
         }
 
         this.contacto = props.contacto;
         this.interes = props.interes;
         this.detalle = props.detalle;
-        this.ubicacion = props.ubicacion;
-        this.horario = props.horario;
+        // Una ubicación que el interés no pide no se guarda.
+        this.ubicacion = pideUbicacion(props.interes.id) ? props.ubicacion : null;
     }
 }

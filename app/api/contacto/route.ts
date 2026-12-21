@@ -3,7 +3,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { EnviarFormularioContactoUseCase } from "@/application/contacto/usecases/EnviarFormularioContactoUseCase";
 import { GmailServicioDeCorreo } from "@/infrastructure/contacto/services/GmailServicioDeCorreo";
-import { obtenerCorreoConfiguracion } from "@/infrastructure/contacto/configuracion/correoConfiguracion";
+import { obtenerCorreoConfiguracion } from "@/infrastructure/shared/correo/correoConfiguracion";
 import { ErrorDeDominio } from "@/domain/shared/errors/ErrorDeDominio";
 
 const MENSAJE_ERROR_INESPERADO =

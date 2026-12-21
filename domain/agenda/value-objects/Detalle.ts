@@ -1,5 +1,6 @@
 import { ErrorDeDominio } from '@/domain/shared/errors/ErrorDeDominio';
 
+export const LARGO_MINIMO_DETALLE = 2;
 export const LARGO_MAXIMO_DETALLE = 600;
 
 /** Lo que la persona escribió con sus palabras. Es obligatorio. */
@@ -9,7 +10,7 @@ export class Detalle {
     constructor(value: string) {
         this.value = value.trim();
 
-        if (!this.value) {
+        if (this.value.length < LARGO_MINIMO_DETALLE) {
             throw new ErrorDeDominio('Falta tu respuesta a la segunda pregunta.');
         }
 

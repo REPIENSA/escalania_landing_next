@@ -1,7 +1,5 @@
 import type { SvgIconComponent } from '@mui/icons-material';
-import VideoLibraryRoundedIcon from '@mui/icons-material/VideoLibraryRounded';
-import TravelExploreRoundedIcon from '@mui/icons-material/TravelExploreRounded';
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import { EQUIPOS_BASE } from '@/ui/componentes/equipos/equipos';
 
 export interface EnlaceNavegacion {
     etiqueta: string;
@@ -35,22 +33,22 @@ export const ITEMS_NAVEGACION: ItemNavegacion[] = [
         etiqueta: 'Equipos',
         subitems: [
             {
-                etiqueta: 'Fábrica de Reels',
+                etiqueta: EQUIPOS_BASE['reels'].nombre,
                 descripcion: 'Reels diarios con tu voz',
-                href: '/reels',
-                Icono: VideoLibraryRoundedIcon,
+                href: EQUIPOS_BASE['reels'].href,
+                Icono: EQUIPOS_BASE['reels'].Icono,
             },
             {
-                etiqueta: 'Caza Clientes',
+                etiqueta: EQUIPOS_BASE['caza-clientes'].nombre,
                 descripcion: 'Correos que consiguen reuniones',
-                href: '/caza-clientes',
-                Icono: TravelExploreRoundedIcon,
+                href: EQUIPOS_BASE['caza-clientes'].href,
+                Icono: EQUIPOS_BASE['caza-clientes'].Icono,
             },
             {
-                etiqueta: '5 Estrellas',
+                etiqueta: EQUIPOS_BASE['5-estrellas'].nombre,
                 descripcion: 'Más reseñas reales en Google',
-                href: '/restaurantes',
-                Icono: StarRoundedIcon,
+                href: EQUIPOS_BASE['5-estrellas'].href,
+                Icono: EQUIPOS_BASE['5-estrellas'].Icono,
             },
         ],
     },
@@ -59,6 +57,6 @@ export const ITEMS_NAVEGACION: ItemNavegacion[] = [
 
 /** Llamada a la acción principal del header. */
 export const CTA_HEADER: EnlaceNavegacion = {
-    etiqueta: 'Diagnóstico gratis',
-    href: '/diagnostico',
+    etiqueta: 'Agenda una demo',
+    href: '/agenda',
 };

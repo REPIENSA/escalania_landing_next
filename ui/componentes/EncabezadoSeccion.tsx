@@ -14,20 +14,32 @@ interface PropsEncabezadoSeccion {
     tono: TonoSeccion;
     /** Solo la portada y el cierre van centrados; el resto, a la izquierda. */
     centrado?: boolean;
+    /** El título sin corte, en una sola línea desde escritorio. */
+    unaLinea?: boolean;
+    /** El título puede ocupar todo el ancho de la sección; corta solo si no cabe. */
+    anchoCompleto?: boolean;
 }
 
 /** Título de sección (h2) con su párrafo, siempre con el mismo ritmo. */
-export function EncabezadoSeccion({ titulo, texto, textoDestacado = false, tono, centrado = false }: PropsEncabezadoSeccion) {
+export function EncabezadoSeccion({
+    titulo,
+    texto,
+    textoDestacado = false,
+    tono,
+    centrado = false,
+    unaLinea = false,
+    anchoCompleto = false,
+}: PropsEncabezadoSeccion) {
     return (
         <Box
             sx={{
                 mb: tamanos.espacioTitulo,
                 textAlign: centrado ? 'center' : 'left',
                 mx: centrado ? 'auto' : 0,
-                maxWidth: textoDestacado ? 'none' : 900,
+                maxWidth: textoDestacado || unaLinea || anchoCompleto ? 'none' : 900,
             }}
         >
-            <Typography variant="h2" sx={{ textWrap: 'balance' }}>
+            <Typography variant="h2" sx={{ textWrap: 'balance', whiteSpace: unaLinea ? { md: 'nowrap' } : undefined }}>
                 {titulo}
             </Typography>
             {texto &&

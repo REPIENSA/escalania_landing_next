@@ -14,7 +14,7 @@ interface PropsSeccion {
     children: ReactNode;
     /** Negro con texto blanco, o blanco con texto negro. Las secciones se alternan. Verde, solo en portadas de servicio. */
     tono: TonoSeccion;
-    /** Ancla para enlazar a la sección (`#diagnostico`). */
+    /** Ancla para enlazar a la sección (`#equipos`). */
     id?: string;
     /** Etiqueta accesible si la sección no tiene un título visible. */
     ariaLabel?: string;

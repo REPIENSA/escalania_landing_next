@@ -2,16 +2,9 @@ import type { IdInteres } from '@/domain/agenda/value-objects/Interes';
 import type { EnlaceNavegacion } from '@/ui/componentes/TopHeader/navegacion.data';
 
 /**
- * Las dos acciones del sitio. Todas las secciones del home empujan a una de
- * ellas, así que los textos y las rutas viven en un solo lugar.
- *
- * La página /diagnostico todavía no existe.
+ * La única acción del sitio: agendar una demo. El texto y la ruta viven aquí
+ * para que todos los botones digan lo mismo.
  */
-export const ACCION_DIAGNOSTICO: EnlaceNavegacion = {
-    etiqueta: 'Haz tu diagnóstico gratis',
-    href: '/diagnostico',
-};
-
 export const ACCION_DEMO: EnlaceNavegacion = {
     etiqueta: 'Agenda una demo',
     href: '/agenda',
