@@ -28,7 +28,7 @@ export interface Plan {
 }
 
 /**
- * Los planes. El primero cuesta lo que fijó Paul (US$190, el mismo de
+ * Los planes. El primero cuesta lo que fijó Paul (US$280, el mismo de
  * la tarjeta del home). El segundo no tiene techo: más casillas, ciudades o
  * campañas, armado en la demo. Sin el agente que agenda, que todavía no existe.
  */
@@ -45,7 +45,7 @@ export const LISTA_PLANES: Plan[] = [
             'Informe semanal de quién respondió.',
             'Casilla y dominio a tu nombre desde el primer día.',
         ],
-        precio: 'US$190',
+        precio: 'US$280',
         periodo: 'al mes',
     },
     {

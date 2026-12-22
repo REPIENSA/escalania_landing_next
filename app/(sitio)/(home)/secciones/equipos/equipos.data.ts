@@ -28,7 +28,7 @@ export const EQUIPOS: Equipo[] = [
             'Sigue publicando cuando tú no puedes.',
             'Repite lo que engancha, descarta lo que aburre.',
         ],
-        precio: 'US$239',
+        precio: 'US$350',
     },
     {
         ...EQUIPOS_BASE['caza-clientes'],
@@ -39,7 +39,7 @@ export const EQUIPOS: Equipo[] = [
             'Insiste por ti cuando nadie contesta.',
             'Tú solo hablas con los que ya respondieron.',
         ],
-        precio: 'US$190',
+        precio: 'US$280',
     },
     {
         ...EQUIPOS_BASE['5-estrellas'],
