@@ -15,7 +15,7 @@ export interface Plan {
 }
 
 /**
- * Los cuatro planes, con los precios que dio Paul (19 dic). El último
+ * Los cuatro planes, con los precios que dio Paul (22 dic). El último
  * no tiene techo: es para quien necesita más que los otros tres. Las cuentas
  * secundarias reciben variantes del reel (otro gancho, otras tomas), nunca
  * copias.
@@ -30,7 +30,7 @@ export const LISTA_PLANES: Plan[] = [
             '120 reels al mes en Instagram.',
             '120 reels al mes en TikTok.',
         ],
-        precio: 'US$239',
+        precio: 'US$350',
         periodo: 'al mes',
     },
     {
@@ -44,7 +44,7 @@ export const LISTA_PLANES: Plan[] = [
             '240 reels al mes en Instagram.',
             '240 reels al mes en TikTok.',
         ],
-        precio: 'US$410',
+        precio: 'US$525',
         periodo: 'al mes',
     },
     {
@@ -58,7 +58,7 @@ export const LISTA_PLANES: Plan[] = [
             '360 reels al mes en Instagram.',
             '360 reels al mes en TikTok.',
         ],
-        precio: 'US$543',
+        precio: 'US$650',
         periodo: 'al mes',
     },
     {
