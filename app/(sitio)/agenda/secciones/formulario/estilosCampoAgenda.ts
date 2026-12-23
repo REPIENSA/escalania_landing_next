@@ -1,8 +1,8 @@
 import { tamanos } from '@/ui/tema/tamanos';
 import type { EstilosCampo } from '@/ui/componentes/formularioContacto/estilosCampo';
 
-/** Los campos de esta página: gris claro sobre el mensaje blanco, con borde negro al escribir. */
-export const estilosCampoConversacion: EstilosCampo = (theme) => ({
+/** Los campos de la agenda: gris claro sobre la tarjeta blanca, con borde negro al escribir. */
+export const estilosCampoAgenda: EstilosCampo = (theme) => ({
     '& .MuiOutlinedInput-root': {
         borderRadius: tamanos.radios.campo,
         backgroundColor: theme.palette.escalania.superficieClara,

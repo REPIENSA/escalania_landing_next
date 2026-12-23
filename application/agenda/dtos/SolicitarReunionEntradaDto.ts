@@ -3,8 +3,7 @@ export interface SolicitarReunionEntradaDto {
     correo: string;
     /** Con el código de país, por ejemplo "+51 987654321". */
     whatsapp: string;
-    /** Id de uno de los intereses de `domain/agenda/value-objects/Interes`. */
+    empresa: string;
+    /** Id de uno de los intereses de `domain/agenda/value-objects/Interes`: desde qué página llegó. */
     interes: string;
-    detalle: string;
-    ubicacion: { pais: string; ciudad: string } | null;
 }

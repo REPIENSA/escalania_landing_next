@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { Box, Button, Typography } from '@mui/material';
+import { LARGO_MAXIMO_EMPRESA } from '@/domain/agenda/value-objects/NombreEmpresa';
 import { CampoTelefonoFormulario } from '@/ui/componentes/formularioContacto/CampoTelefonoFormulario';
 import { CampoTextoFormulario } from '@/ui/componentes/formularioContacto/CampoTextoFormulario';
 import { obtenerPaisPorIso } from '@/ui/componentes/formularioContacto/codigosPaisLatam.data';
@@ -10,25 +11,33 @@ import {
     validarNombreApellidos,
     validarWhatsapp,
 } from '@/ui/componentes/formularioContacto/validacionesContacto';
-import { TEXTOS } from '../conversacion.data';
-import { estilosCampoConversacion } from '../estilosCampoConversacion';
-import type { DatosPersona } from '../useConversacion';
+import type { DatosAgenda } from './enviarSolicitud';
+import { estilosCampoAgenda } from './estilosCampoAgenda';
+import { FORMULARIO } from './formulario.data';
 
-interface PropsPasoDatos {
-    datos: DatosPersona;
-    onChange: (cambios: Partial<DatosPersona>) => void;
+interface PropsFormulario {
+    datos: DatosAgenda;
+    onChange: (cambios: Partial<DatosAgenda>) => void;
     /** Envía todo. Devuelve el mensaje de error, o un texto vacío si llegó bien. */
     onEnviar: () => Promise<string>;
 }
 
-const validar = (datos: DatosPersona) => ({
+function validarEmpresa(value: string): string {
+    const valor = value.trim();
+    if (!valor) return 'El nombre de tu empresa es obligatorio.';
+    if (valor.length < 2) return 'El nombre de tu empresa debe tener al menos 2 caracteres.';
+    return '';
+}
+
+const validar = (datos: DatosAgenda) => ({
     nombreApellidos: validarNombreApellidos(datos.nombreApellidos),
     correo: validarCorreo(datos.correo),
     whatsapp: validarWhatsapp(datos.whatsapp, obtenerPaisPorIso(datos.codigoPais)),
+    empresa: validarEmpresa(datos.empresa),
 });
 
-/** Lo básico, al final: nombre y, debajo, WhatsApp con el código de su país y correo, lado a lado en computadora. */
-export function PasoDatos({ datos, onChange, onEnviar }: PropsPasoDatos) {
+/** Los cuatro campos, uno debajo de otro, y el botón de enviar a todo el ancho. */
+export function Formulario({ datos, onChange, onEnviar }: PropsFormulario) {
     // Los errores aparecen al primer intento de envío y desde ahí se corrigen mientras escribe.
     const [intentoEnviar, setIntentoEnviar] = useState(false);
     const [enviando, setEnviando] = useState(false);
@@ -54,35 +63,41 @@ export function PasoDatos({ datos, onChange, onEnviar }: PropsPasoDatos) {
     return (
         <Box component="form" onSubmit={manejarEnvio} noValidate sx={{ display: 'grid', gap: 2 }}>
             <CampoTextoFormulario
-                label="Nombre y apellidos"
+                label={FORMULARIO.campos.nombre}
                 autoComplete="name"
                 value={datos.nombreApellidos}
                 onChange={(nombreApellidos) => onChange({ nombreApellidos })}
-                estilos={estilosCampoConversacion}
+                estilos={estilosCampoAgenda}
                 {...error('nombreApellidos')}
             />
-            <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' } }}>
-                <CampoTelefonoFormulario
-                    label="WhatsApp"
-                    codigoPais={datos.codigoPais}
-                    onCodigoPaisChange={(codigoPais) => onChange({ codigoPais, whatsapp: '' })}
-                    value={datos.whatsapp}
-                    onChange={(whatsapp) => onChange({ whatsapp })}
-                    estilos={estilosCampoConversacion}
-                    {...error('whatsapp')}
-                />
-                <CampoTextoFormulario
-                    label="Correo"
-                    type="email"
-                    autoComplete="email"
-                    value={datos.correo}
-                    onChange={(correo) => onChange({ correo })}
-                    estilos={estilosCampoConversacion}
-                    {...error('correo')}
-                />
-            </Box>
-            <Button type="submit" size="large" loading={enviando} sx={{ justifySelf: { sm: 'start' } }}>
-                {TEXTOS.datos.boton}
+            <CampoTextoFormulario
+                label={FORMULARIO.campos.correo}
+                type="email"
+                autoComplete="email"
+                value={datos.correo}
+                onChange={(correo) => onChange({ correo })}
+                estilos={estilosCampoAgenda}
+                {...error('correo')}
+            />
+            <CampoTelefonoFormulario
+                label={FORMULARIO.campos.whatsapp}
+                codigoPais={datos.codigoPais}
+                onCodigoPaisChange={(codigoPais) => onChange({ codigoPais, whatsapp: '' })}
+                value={datos.whatsapp}
+                onChange={(whatsapp) => onChange({ whatsapp })}
+                estilos={estilosCampoAgenda}
+                {...error('whatsapp')}
+            />
+            <CampoTextoFormulario
+                label={FORMULARIO.campos.empresa}
+                autoComplete="organization"
+                value={datos.empresa}
+                onChange={(empresa) => onChange({ empresa: empresa.slice(0, LARGO_MAXIMO_EMPRESA) })}
+                estilos={estilosCampoAgenda}
+                {...error('empresa')}
+            />
+            <Button type="submit" size="large" loading={enviando} sx={{ mt: 1 }}>
+                {FORMULARIO.boton}
             </Button>
             {errorEnvio && (
                 <Typography variant="body2" role="alert" sx={{ color: 'error.main' }}>

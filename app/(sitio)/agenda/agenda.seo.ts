@@ -13,7 +13,7 @@ import { ID_ORGANIZACION } from '@/infrastructure/seo/datosEstructurados';
 const RUTA = '/agenda';
 const TITULO = 'Agenda una demo | Escalania';
 const DESCRIPCION =
-    'Cuéntanos qué necesita tu negocio: reels diarios, más clientes, reseñas en Google o un desarrollo a la medida. Te escribimos por WhatsApp para coordinar.';
+    'Agenda una demo de 20 minutos. Déjanos tu nombre, correo, WhatsApp y empresa, y te escribimos para coordinar el día y la hora.';
 
 export const METADATOS_AGENDA: Metadata = {
     title: TITULO,

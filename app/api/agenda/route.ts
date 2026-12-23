@@ -22,11 +22,8 @@ function leerEntrada(body: Record<string, unknown>): SolicitarReunionEntradaDto 
         nombreApellidos: texto(body.nombreApellidos),
         correo: texto(body.correo),
         whatsapp: texto(body.whatsapp),
+        empresa: texto(body.empresa),
         interes: texto(body.interes),
-        detalle: texto(body.detalle),
-        ubicacion: esObjeto(body.ubicacion)
-            ? { pais: texto(body.ubicacion.pais), ciudad: texto(body.ubicacion.ciudad) }
-            : null,
     };
 }
 
