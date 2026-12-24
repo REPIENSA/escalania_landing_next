@@ -59,7 +59,7 @@ export function Agenda({ interes }: PropsAgenda) {
                     <Typography variant="h1" sx={{ textWrap: 'balance' }}>
                         {INVITACION.titulo}
                     </Typography>
-                    <Typography variant="h4" component="p" sx={{ mt: { xs: 3, md: 4 }, fontWeight: 400 }}>
+                    <Typography variant="h3" component="p" sx={{ mt: { xs: 3, md: 4 }, fontWeight: 400 }}>
                         {INVITACION.subtitulo}
                     </Typography>
                     <Typography variant="body1" sx={{ mt: { xs: 2, md: 3 }, maxWidth: tamanos.anchoParrafo }}>

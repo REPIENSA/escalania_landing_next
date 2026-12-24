@@ -1,11 +1,12 @@
 /**
  * Textos de la página de agenda: a la izquierda la invitación, a la derecha
- * el formulario. Las cifras son las mismas del home (5 días, +27 empresas).
+ * el formulario.
  */
 export const INVITACION = {
-    titulo: 'Tu empresa, con agentes trabajando en 5 días.',
-    subtitulo: 'Agenda una demo de 20 minutos. Te mostramos a los agentes en acción y con qué equipo te conviene empezar.',
-    texto: 'Déjanos tus datos y te escribimos por WhatsApp para coordinar el día y la hora. Más de 27 empresas ya trabajan así. La tuya puede ser la siguiente.',
+    titulo: 'Agenda tu éxito',
+    subtitulo: 'Te mostramos a los agentes en acción y con qué equipo te conviene empezar.',
+    texto:
+        'Más que una llamada de ventas, es una clase práctica sobre tu negocio. Te mostramos cómo piensan y trabajan los agentes, qué tareas tuyas ya pueden hacer solos y cómo se arma una oficina virtual paso a paso. Te llevas ese mapa aunque decidas no empezar con nosotros.',
 } as const;
 
 export const FORMULARIO = {
