@@ -4,8 +4,8 @@ import { EQUIPOS } from './secciones/equipos/equipos.data';
 
 /*
  * Datos estructurados del home: los tres equipos como servicios de la
- * empresa, cada uno con su precio de entrada. Salen de los mismos datos que
- * la sección de equipos, así que no se desfasan.
+ * empresa, con su frase, a quién va dirigido y su precio de entrada. Salen
+ * de los mismos datos que la sección de equipos, así que no se desfasan.
  */
 export const DATOS_ESTRUCTURADOS_EQUIPOS = {
     '@context': 'https://schema.org',
@@ -17,7 +17,9 @@ export const DATOS_ESTRUCTURADOS_EQUIPOS = {
         item: {
             '@type': 'Service',
             name: equipo.nombre,
-            description: equipo.descripcion,
+            description: equipo.queHace,
+            slogan: equipo.promesa,
+            audience: { '@type': 'Audience', audienceType: equipo.paraQuien },
             url: `${URL_SITIO}${equipo.href}`,
             provider: { '@id': ID_ORGANIZACION },
             areaServed: 'PE',
